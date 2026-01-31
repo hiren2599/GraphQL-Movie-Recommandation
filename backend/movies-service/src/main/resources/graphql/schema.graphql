@@ -1,0 +1,21 @@
+type Movie {
+  id: ID!
+  title: String!
+  description: String!
+  genre: String!
+  rating: Float!
+  releaseYear: Int!
+  posterUrl: String!
+  director: String!
+  castMembers: String!
+}
+
+type Query {
+  suggestedMovies(
+    genre: String
+    minRating: Float
+    maxYear: Int
+    limit: Int
+  ): [Movie!]!
+  movie(id: ID!): Movie
+}

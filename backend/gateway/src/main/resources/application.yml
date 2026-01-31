@@ -1,0 +1,44 @@
+server:
+  port: 8083
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: gateway
+  devtools:
+    restart:
+      enabled: false
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+    schema:
+      locations: classpath:graphql/
+    websocket:
+      path: /graphql
+    cors:
+      allowed-origins: 
+        - "http://localhost:3000"
+        - "http://localhost:5173"
+        - "http://127.0.0.1:3000"
+        - "http://127.0.0.1:5173"
+      allowed-methods: GET, POST, PUT, DELETE, OPTIONS, PATCH
+      allow-credentials: true
+      max-age: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.movieapp: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

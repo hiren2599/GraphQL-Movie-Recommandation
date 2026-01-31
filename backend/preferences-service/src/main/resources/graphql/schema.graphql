@@ -1,0 +1,21 @@
+type UserPreferences {
+  userId: ID!
+  favoriteGenres: String!
+  ratedMovies: [RatedMovie!]!
+  watchedMovies: String!
+}
+
+type RatedMovie {
+  movieId: ID!
+  rating: Float!
+  ratedAt: String!
+}
+
+type Query {
+  userPreferences(userId: ID!): UserPreferences
+}
+
+type Mutation {
+  rateMovie(userId: ID!, movieId: ID!, rating: Float!): RatedMovie
+  addToWatchlist(userId: ID!, movieId: ID!): UserPreferences
+}

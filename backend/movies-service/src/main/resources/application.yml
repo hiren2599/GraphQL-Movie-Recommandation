@@ -1,0 +1,50 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: movies-service
+  datasource:
+    url: jdbc:h2:mem:moviedb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: true
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+    schema:
+      locations: classpath:graphql/
+    websocket:
+      path: /graphql
+    cors:
+      allowed-origins: 
+        - "http://localhost:3000"
+        - "http://localhost:5173"
+        - "http://127.0.0.1:3000"
+        - "http://127.0.0.1:5173"
+        - "http://localhost:8083"
+      allowed-methods: GET, POST, PUT, DELETE, OPTIONS, PATCH
+      allow-credentials: true
+      max-age: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.movieapp: DEBUG

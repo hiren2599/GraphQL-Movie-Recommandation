@@ -1,0 +1,74 @@
+# Backend - Java/Maven
+backend/*/target/
+backend/*/.classpath
+backend/*/.project
+backend/*/.settings/
+backend/*/.factorypath
+backend/*/*.iml
+backend/*/*.iws
+backend/*/*.ipr
+backend/*/bin/
+backend/*/.DS_Store
+.m2/
+pom.xml.versionsBackup
+
+# Frontend - Node
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.next/
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+*.pem
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+dist/
+build/
+*.jar
+*.class
+
+# Docker
+.docker/
+.dockerignore
+
+# Misc
+.cache/
+*.orig
+.git/
+.DS_Store
+
+# Docker
+.dockerignore
+
+# Environment
+.env
+.env.local
