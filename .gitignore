@@ -49,6 +49,10 @@ Thumbs.db
 # Logs
 *.log
 logs/
+build-*.log
+gateway-*.log
+*-service.log
+rebuild.log
 
 # Build artifacts
 dist/
